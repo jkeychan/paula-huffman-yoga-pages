@@ -6,11 +6,11 @@
     --sage:#8FA396;
     --sage-soft:#DCE3DD;
     --brass:#7B623C;
-    --brass-soft:#E7DAC4;
     --credentials-green:#3E5C58;
     --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --maxw: 1120px;
+    --line: rgba(43,54,48,0.1);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -26,6 +26,7 @@
   a{color:inherit;}
   img{max-width:100%;display:block;}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  .wrap + .wrap{padding-top:8px;}
 
   /* -- load-in / scroll-reveal -- */
   .hero-load{opacity:0;transform:translateY(16px);animation:riseIn .8s ease-out forwards;}
@@ -123,12 +124,14 @@
   .hero-list li{margin:0 0 4px;}
   .hero-fine{font-size:13px;color:var(--slate);opacity:0.75;max-width:46ch;margin:0 0 34px;}
   .cta-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
-  .btn{
-    display:inline-block;
+  .btn, .btn-ghost{
     font-size:13.5px;
     letter-spacing:0.08em;
     text-transform:uppercase;
     text-decoration:none;
+  }
+  .btn{
+    display:inline-block;
     color:var(--ivory);
     background:var(--ink);
     padding:15px 28px;
@@ -137,10 +140,6 @@
   }
   .btn:hover, .btn:focus-visible{background:var(--brass);}
   .btn-ghost{
-    font-size:13.5px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    text-decoration:none;
     color:var(--slate);
     border-bottom:1px solid var(--sage);
     padding-bottom:3px;
@@ -156,13 +155,13 @@
   .glance h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 4px;color:var(--ink);}
   .glance-sub{font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--brass);font-weight:600;margin:0 0 18px;}
   .glance h3{font-size:15px;font-weight:700;color:var(--ink);margin:20px 0 4px;padding-bottom:3px;border-bottom:1px solid var(--sage);}
-  .glance section{padding:0;margin:8px 0 0;}
+  .glance section{margin:8px 0 0;}
   .glance h4{font-size:12.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass);margin:0 0 3px;}
   .glance ul{list-style:none;margin:0;padding:0;}
   .glance li{font-size:14.5px;color:var(--slate);margin:0 0 7px;line-height:1.4;}
   .glance li strong{display:block;color:var(--ink);font-weight:600;}
   .glance .btn-ghost{display:inline-block;margin-top:14px;}
-  section{padding:64px 0;}
+  main > section{padding:64px 0;}
 
   .eyebrow-sm{
     font-size:12px;
@@ -215,19 +214,20 @@
     margin-top:24px;
   }
 
+  .contexts, .testimonials, .schedule, .learn-more{background:var(--paper);}
+
   /* -- two contexts -- */
-  .contexts{background:var(--paper);}
-  .context-grid{
+  .context-grid, .testimonial-grid{
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:0;
-    border:1px solid rgba(43,54,48,0.1);
+    border:1px solid var(--line);
   }
   .context-card{
     padding:40px 38px;
     background:var(--ivory);
   }
-  .context-card + .context-card{border-left:1px solid rgba(43,54,48,0.1);}
+  .context-card + .context-card{border-left:1px solid var(--line);}
   .context-card .eyebrow-sm{color:var(--brass);}
   .context-card h3{
     font-family:var(--serif);
@@ -239,7 +239,7 @@
   .video-embed{
     position:relative;width:100%;aspect-ratio:16/9;
     border-radius:8px;overflow:hidden;
-    border:1px solid rgba(43,54,48,0.1);
+    border:1px solid var(--line);
     background:var(--ink);
   }
   .video-embed img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -255,28 +255,13 @@
     border-color:transparent transparent transparent var(--ivory);
   }
   .video-play:hover{background:var(--ink);}
-  .context-meta{
-    font-size:12.5px;
-    letter-spacing:0.05em;
-    color:var(--ink);
-    text-transform:uppercase;
-    opacity:0.7;
-  }
 
   /* -- testimonials -- */
-  .testimonials{background:var(--paper);}
-  .testimonial-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:0;
-    border:1px solid rgba(43,54,48,0.1);
-  }
-  .testimonial-grid > *:last-child:nth-child(odd){grid-column:1 / -1;}
   .testimonial-card{
     padding:32px 34px;
     background:var(--ivory);
-    border-right:1px solid rgba(43,54,48,0.1);
-    border-bottom:1px solid rgba(43,54,48,0.1);
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
   }
   .testimonial-card p{
     font-family:var(--serif);
@@ -293,7 +278,6 @@
   }
 
   /* -- schedule -- */
-  .schedule{background:var(--paper);}
   .schedule-grid{
     display:grid;
     grid-template-columns:1.3fr 1fr;
@@ -302,32 +286,28 @@
   }
   .schedule-card{
     background:var(--ivory);
-    border:1px solid rgba(43,54,48,0.1);
+    border:1px solid var(--line);
     padding:32px 34px;
   }
-  .schedule-card h3{font-family:var(--serif);font-weight:400;font-size:19.5px;margin:0 0 10px;}
   .schedule-card p{color:var(--slate);font-size:14.8px;margin:0 0 18px;}
   .schedule-embed{
     width:100%;
     height:560px;
-    border:1px solid rgba(43,54,48,0.1);
+    border:1px solid var(--line);
     border-radius:8px;
     display:block;
   }
-  .schedule-weekly{margin-top:18px;padding-top:18px;border-top:1px solid rgba(43,54,48,0.1);}
+  .schedule-weekly{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);}
   .schedule-weekly h4{font-family:var(--serif);font-weight:400;font-size:15.5px;margin:0 0 8px;color:var(--ink);}
   .schedule-weekly ul{margin:0;padding-left:18px;color:var(--slate);font-size:14.2px;}
   .schedule-weekly li{margin:0 0 4px;}
   .schedule-registration{margin-top:18px;font-size:13.5px;color:var(--slate);}
 
-  /* -- what is mindfulness / benefits of yoga -- */
-  .learn-more{background:var(--paper);}
-
   /* -- free class / workshop callout -- */
   .cta-banner{
     background:var(--paper);
-    border-top:1px solid rgba(43,54,48,0.1);
-    border-bottom:1px solid rgba(43,54,48,0.1);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
     text-align:center;
     padding:56px 0;
   }
@@ -340,15 +320,16 @@
     display:grid;
     grid-template-columns:repeat(2,1fr);
     gap:2px;
-    background:rgba(43,54,48,0.1);
-    border:1px solid rgba(43,54,48,0.1);
+    background:var(--line);
+    border:1px solid var(--line);
   }
+  .testimonial-grid > *:last-child:nth-child(odd),
   .services-grid > *:last-child:nth-child(odd){grid-column:1 / -1;}
   .service-card{
     background:var(--ivory);
     padding:32px 34px;
   }
-  .service-card h3{
+  .schedule-card h3, .service-card h3{
     font-family:var(--serif);
     font-weight:400;
     font-size:19.5px;
@@ -431,7 +412,6 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
     .hero-load{opacity:1;transform:none;animation:none;}
-    .reveal{opacity:1;transform:none;transition:none;}
   }
 
   @media (max-width: 840px){
@@ -440,7 +420,7 @@
     .hero{padding:52px 0 44px;}
     .about .wrap{grid-template-columns:1fr;gap:32px;}
     .context-grid{grid-template-columns:1fr;}
-    .context-card + .context-card{border-left:none;border-top:1px solid rgba(43,54,48,0.1);}
+    .context-card + .context-card{border-left:none;border-top:1px solid var(--line);}
     .testimonial-grid{grid-template-columns:1fr;}
     .services-grid{grid-template-columns:1fr;}
     .schedule-grid{grid-template-columns:1fr;}

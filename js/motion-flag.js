@@ -1,1 +1,3 @@
-document.documentElement.classList.add('js-motion');
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js-motion');
+}
